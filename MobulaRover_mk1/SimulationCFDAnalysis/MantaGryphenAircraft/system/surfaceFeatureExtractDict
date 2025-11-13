@@ -1,0 +1,32 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2506                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      surfaceFeatureExtractDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+MantaGryphen_v2.stl
+{
+    // CORRECTED: Use the method name valid for your version
+    extractionMethod    extractFromSurface;
+
+    // CORRECTED: The sub-dictionary name must match the method
+    extractFromSurfaceCoeffs
+    {
+        // This parameter is the same and works as before
+        includedAngle   150;
+    }
+
+    writeObj                false;
+}
+
+// ************************************************************************* //

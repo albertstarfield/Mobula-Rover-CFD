@@ -1,0 +1,77 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2206                                 |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      blockMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+// We are working in meters.
+convertToMeters 1;
+
+// Define the 8 vertices of our wind tunnel box.
+// (x y z)
+vertices
+(
+    (-10 -15 -15)   // Vertex 0
+    ( 30 -15 -15)   // Vertex 1
+    ( 30  15 -15)   // Vertex 2
+    (-10  15 -15)   // Vertex 3
+    (-10 -15  15)   // Vertex 4
+    ( 30 -15  15)   // Vertex 5
+    ( 30  15  15)   // Vertex 6
+    (-10  15  15)   // Vertex 7
+);
+
+// Define the single block for the mesh.
+blocks
+(
+    // hex (v0 v1 v2 v3 v4 v5 v6 v7) (cells_x cells_y cells_z) simpleGrading
+    hex (0 1 2 3 4 5 6 7) (41 31 31) simpleGrading (1 1 1)
+);
+
+edges
+(
+);
+
+// Define the names and types of our boundaries.
+boundary
+(
+    inlet
+    {
+        type patch;
+        faces
+        (
+            (0 4 7 3)
+        );
+    }
+    outlet
+    {
+        type patch;
+        faces
+        (
+            (1 2 6 5)
+        );
+    }
+    farFieldWalls
+    {
+        type wall; // Could also be 'slip' or 'symmetry'
+        faces
+        (
+            (0 1 5 4)  // Bottom face
+            (3 7 6 2)  // Top face
+            (0 3 2 1)  // Back face
+            (4 5 6 7)  // Front face
+        );
+    }
+);
+
+// ************************************************************************* //
